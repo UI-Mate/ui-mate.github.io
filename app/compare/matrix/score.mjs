@@ -1,5 +1,6 @@
 export const drivers = ['uimate', 'codex-direct', 'cua'];
 export const groups = ['all', 'native', 'electron', 'chrome'];
+export const actions = ['TXT', 'PTR', 'KEY', 'WIN', 'SC', 'MENU', 'ISO', 'OBS', 'FORM', 'BRW', 'CHAT', 'ACC', 'LIFE', 'LC', 'FILE'];
 
 const applications = {
   native: ['K1', 'K2', 'K5', 'T1', 'T2', 'A1', 'S1'],
@@ -42,4 +43,21 @@ export function summarize(rows, group = 'all') {
     for (const row of sample) counts[outcomes.get(row.verdicts[index])]++;
     return { driver, total: sample.length, completed: counts.background + counts.foreground, ...counts };
   });
+}
+
+export function summarizeByAction(rows, group = 'all') {
+  const samples = new Map(actions.map(action => [action, []]));
+  const mixed = [];
+  for (const row of rows) {
+    const capability = row.id.split('.')[1];
+    const action = capability.split('-')[0];
+    if (!samples.has(action)) throw new Error(`Unknown action ${action}`);
+    samples.get(action).push(row);
+    if (capability === 'TXT-02') mixed.push(row);
+  }
+  return {
+    totals: summarize(rows, group),
+    actions: Object.fromEntries(actions.map(action => [action, summarize(samples.get(action), group)])),
+    mixed: summarize(mixed, group),
+  };
 }

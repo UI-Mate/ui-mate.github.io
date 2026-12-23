@@ -25,6 +25,8 @@ Replay recomputes every verdict from [observations.json](observations.json) usin
 
 ## How to read the cases
 
+`summarizeByAction(rows, group)` in [score.mjs](score.mjs) groups each case by the middle ID prefix, for example `TXT` in `K3.TXT-02.input`. The 15 families cover the 328 cases once. Mixed text (`TXT-02`) is a subset of `TXT`. The violation count is a separate outcome across all actions in the selected group. A lower count is better.
+
 [Cases](cases.json) use stable IDs with a target, a capability and a variant. Each includes a driver action and a plausible wrong effect to reject. Conditions, fixture arrangement, preparation steps, timing, simulated concurrent input and follow-ups appear where applicable. Substitute a fresh synthetic marker for `$token`. Observe the effect independently of the driver's receipt. For example, in `S1.PTR-01.digitAfterFour`, clear Calculator, enter 4 and click 7 once. Check for 47. Both 4 and 477 fail.
 
 | Group | Targets | Cases |
