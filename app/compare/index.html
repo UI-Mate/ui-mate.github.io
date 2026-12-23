@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="description" content="对比 UI-Mate、Codex Computer Use 和 trycua/cua-driver 在 328 项 Mac 操作中的表现，查看开源用例和逐项结果。" />
+    <link rel="icon" href="../icon.png" type="image/png" />
+    <title>UI-Mate、Codex 与 tryCUA 实测对比</title>
+    <script type="module" crossorigin src="../assets/compare-Qtll4uBt.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/language-8SK2ouNp.js">
+    <link rel="stylesheet" crossorigin href="../assets/compare-0qLxd-YL.css">
+    <link rel="stylesheet" crossorigin href="../assets/styles-YbXrqQgz.css">
+  </head>
+  <body class="compare">
+    <a class="skip-link" href="#results" data-i18n="skipResults">跳到测试结果</a>
+    <header class="site-header wrap expanded-nav">
+      <a class="wordmark" href="../" data-lang-link aria-label="UI-Mate 首页" data-i18n-aria="homeLabel"><img src="../icon.png" width="36" height="36" alt="" /><span>UI-Mate</span></a>
+      <nav aria-label="主导航" data-i18n-aria="navLabel">
+        <a href="../" data-lang-link data-i18n="navProduct">产品介绍</a>
+        <a href="./" data-lang-link aria-current="page" data-i18n="navCompare">实测对比</a>
+        <a href="../docs/" data-lang-link data-i18n="navGuide">使用指南</a>
+        <a class="nav-download" href="../releases/" data-lang-link data-i18n="navDownload">下载 <span aria-hidden="true">↗</span></a>
+        <a id="language-toggle" class="language-toggle" href="?lang=en" lang="en" aria-label="Switch to English">English</a>
+      </nav>
+    </header>
+    <main>
+      <section class="compare-intro wrap" aria-labelledby="headline">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="small-mark" aria-hidden="true"></span> STEALTH MODE &nbsp; / &nbsp; macOS</p>
+          <h1 id="headline" data-i18n="headline">你写周报，<br /><span class="blue">它在后台填表。</span></h1>
+          <p class="lead" data-i18n="lead">328 项 Mac 操作，UI-Mate 完成了 <strong>274</strong> 项。<br />比 Codex 多 <strong>52</strong> 项，比 tryCUA 多 <strong>110</strong> 项。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#results" data-i18n="seeResults">查看测试矩阵 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="../releases/" data-lang-link data-i18n="heroDownload">下载 Mac 版 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="scope" data-i18n="scope">2026 年 11 月 · UI-Mate 开发版 · 含前台完成项</p>
+        </div>
+        <div class="stage">
+          <div class="demo" role="img" aria-label="后台模式示意。你在前台写周报，UI-Mate 在另一扇窗口填写项目进度。" data-i18n-aria="illustration">
+            <div class="sheet mock-window">
+              <div class="window-bar"><i></i><i></i><i></i><b data-i18n="sheetName">项目进度.csv</b></div>
+              <div class="sheet-cells">
+                <span></span><span>A</span><span>B</span><span>C</span>
+                <span>1</span><b data-i18n="project">项目</b><b data-i18n="progress">进度</b><b data-i18n="due">交付日期</b>
+                <span>2</span><span data-i18n="research">用户调研</span><span>100%</span><span>11 / 12</span>
+                <span>3</span><span data-i18n="design">首页设计</span><span>100%</span><span>11 / 15</span>
+                <span>4</span><span data-i18n="testing">产品测试</span><span class="entry"><b>85%</b></span><span>11 / 19</span>
+                <span>5</span><span></span><span></span><span></span>
+                <span>6</span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="note mock-window">
+              <div class="window-bar"><i></i><i></i><i></i><b data-i18n="noteName">周报</b></div>
+              <div class="paper">
+                <strong data-i18n="weekly">本周进展</strong>
+                <div class="written"></div><div class="written"></div>
+                <span class="typing" data-i18n="sentence">首页设计已完成</span>
+              </div>
+            </div>
+            <div class="pointer agent-pointer">
+              <svg viewBox="0 0 28 30" aria-hidden="true"><path d="M3 3L23 15L14 17L9 26Z"/></svg>
+              <b>UI-Mate</b>
+            </div>
+            <div class="pointer human-pointer">
+              <svg viewBox="0 0 28 30" aria-hidden="true"><path d="M3 3L23 15L14 17L9 26Z"/></svg>
+              <b data-i18n="you">你</b>
+            </div>
+          </div>
+          <button class="replay" type="button">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg>
+            <span data-i18n="replay">重播示意</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="results" class="results wrap" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">STEALTH MATRIX &nbsp; / &nbsp; V2.1</p>
+            <h2 id="results-title" data-i18n="resultsTitle">单步操作完成情况</h2>
+          </div>
+          <div class="groups" role="group" data-i18n-aria="filter" aria-label="按应用类型筛选">
+            <button type="button" data-group="all" aria-pressed="true" data-i18n="all">全部</button>
+            <button type="button" data-group="native" aria-pressed="false" data-i18n="native">原生应用</button>
+            <button type="button" data-group="electron" aria-pressed="false">Electron</button>
+            <button type="button" data-group="chrome" aria-pressed="false">Chrome</button>
+          </div>
+        </div>
+        <div class="chart" aria-live="polite" aria-atomic="true">
+          <div class="legend">
+            <span><i class="bg"></i><span data-i18n="background">后台完成</span></span>
+            <span><i class="fg"></i><span data-i18n="foreground">前台完成</span></span>
+            <span><i class="other"></i><span data-i18n="other">其余</span></span>
+          </div>
+          <div id="bars"></div>
+        </div>
+        <div class="matrix-links">
+          <a href="https://github.com/UI-Mate/ui-mate.github.io/tree/main/app/compare/matrix" data-i18n="source">开源用例与计分代码 ↗</a>
+          <a href="./matrix/results.csv" download="ui-mate-matrix.csv" data-i18n="csv">下载逐项结果 ↓</a>
+        </div>
+        <details class="method">
+          <summary data-i18n="method">完整计数与测试方法</summary>
+          <div id="counts"></div>
+          <p data-i18n="methodBody"></p>
+          <p data-i18n="versions"></p>
+        </details>
+        <noscript>请启用 JavaScript 查看动态图表，或下载逐项结果。<br />Enable JavaScript for the chart or download the results above.</noscript>
+      </section>
+
+      <section class="examples wrap" aria-labelledby="examples-title">
+        <h2 id="examples-title" data-i18n="examples">三个操作，看看差别</h2>
+        <div class="example-grid">
+          <article>
+            <div class="example-scene" aria-hidden="true"><i class="mini-window back"></i><i class="mini-window front"></i></div>
+            <h3 data-i18n="windows">点对窗口</h3>
+            <p data-i18n="windowsBody">在「文本编辑」中，A 窗口有焦点，点击仍落在 B 窗口。</p>
+            <dl data-case="T1.WIN-06.clickBWhileAFocused"></dl>
+          </article>
+          <article>
+            <div class="example-scene" aria-hidden="true"><span class="sample-text">测试甲乙 😀 é</span></div>
+            <h3 data-i18n="input">混排不丢字</h3>
+            <p data-i18n="inputBody">在 Electron 中输入中文、表情和组合字符，全部保留。</p>
+            <dl data-case="K3.TXT-02.input"></dl>
+          </article>
+          <article>
+            <div class="example-scene" aria-hidden="true"><kbd>return <span>↵</span></kbd></div>
+            <h3 data-i18n="enter">切到前台继续</h3>
+            <p data-i18n="enterBody">后台无法换行时，切到前台，在光标处只插入一个换行。</p>
+            <dl data-case="K1.KEY-02.docReturn"></dl>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="../" data-lang-link><img src="../icon.png" width="28" height="28" alt="" /><span>UI-Mate</span></a>
+      <span data-i18n="footerSlogan">让电脑工作更顺手。</span>
+      <a class="footer-guide" href="../docs/?page=tasks#computer-mode" data-lang-link data-i18n="modes">了解后台模式 ↗</a>
+      <a href="../releases/" data-lang-link data-i18n="footerDownload">下载 Mac 版 ↗</a>
+    </footer>
+  </body>
+</html>
